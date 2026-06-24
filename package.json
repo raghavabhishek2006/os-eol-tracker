@@ -1,0 +1,12 @@
+{
+  "name": "os-eol-tracker",
+  "version": "1.0.0",
+  "description": "End-of-life and end-of-support dates for every OS flavour on the market.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx serve public",
+    "deploy": "node build.mjs && npx wrangler pages deploy public --project-name os-eol-tracker"
+  },
+  "license": "MIT"
+}

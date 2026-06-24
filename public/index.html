@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OS End-of-Life Tracker — EOL & End-of-Support for every OS flavour</title>
+    <meta
+      name="description"
+      content="End-of-life (EOL) and end-of-support dates for every operating system on the market — Windows, macOS, Linux distributions, BSD, mobile and more. Live data from endoflife.date."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">🗓️</span>
+          <div>
+            <h1>OS End-of-Life Tracker</h1>
+            <p class="tagline">End-of-life &amp; end-of-support dates for every OS flavour on the market.</p>
+          </div>
+        </div>
+        <button id="theme-toggle" class="ghost-btn" title="Toggle theme" aria-label="Toggle theme">🌗</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="controls" aria-label="Filters">
+        <input id="search" type="search" placeholder="Search OS — e.g. Ubuntu, Windows, macOS…" autocomplete="off" />
+        <div class="filters" id="status-filters" role="tablist">
+          <button class="chip is-active" data-status="all">All</button>
+          <button class="chip" data-status="supported">Supported</button>
+          <button class="chip" data-status="ending">Ending soon</button>
+          <button class="chip" data-status="eol">EOL</button>
+        </div>
+      </section>
+
+      <section class="stats" id="stats" aria-live="polite"></section>
+
+      <section id="grid" class="grid" aria-busy="true">
+        <div class="loading">Loading OS data…</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Data from <a href="https://endoflife.date" rel="noopener" target="_blank">endoflife.date</a> ·
+          Last updated <span id="updated">—</span>
+        </p>
+        <button id="refresh" class="ghost-btn">↻ Refresh live</button>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
